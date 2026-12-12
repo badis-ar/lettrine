@@ -24,6 +24,7 @@ export function writeJSON(key: string, value: unknown): void {
 export const KEYS = {
   settings: 'settings',
   theme: 'theme',
+  stats: 'stats',
   recent: (length: number) => `recent:${length}`,
 }
 

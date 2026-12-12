@@ -1,8 +1,10 @@
-import { useState } from 'react'
-import { Header } from './components/Header'
+import { useCallback, useState } from 'react'
+import type { GameState } from './game/game'
 import { sanitizeSettings, type Settings } from './game/rules'
+import { emptyStats, recordGame, sanitizeStats, type Stats } from './game/stats'
 import { GameScreen } from './screens/GameScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
+import { StatsScreen } from './screens/StatsScreen'
 import { KEYS, readJSON, writeJSON } from './storage'
 import { readTheme, saveTheme, type Theme } from './theme'
 
@@ -22,6 +24,22 @@ export default function App() {
     setScreen('game')
   }
 
+  const [stats, setStats] = useState<Stats>(() => sanitizeStats(readJSON(KEYS.stats)))
+
+  const saveStats = useCallback((next: Stats) => {
+    setStats(next)
+    writeJSON(KEYS.stats, next)
+  }, [])
+
+  const finishGame = useCallback(
+    (game: GameState) => {
+      const result = { length: game.solution.length, won: game.status === 'won', guesses: game.guesses.length }
+      // Relit le stockage pour ne rien perdre si le jeu est ouvert dans deux onglets.
+      saveStats(recordGame(sanitizeStats(readJSON(KEYS.stats)), result))
+    },
+    [saveStats],
+  )
+
   const changeTheme = (next: Theme) => {
     setTheme(next)
     saveTheme(next)
@@ -38,6 +56,7 @@ export default function App() {
           active={screen === 'game'}
           onSettings={() => setScreen('settings')}
           onStats={() => setScreen('stats')}
+          onFinish={finishGame}
         />
       </div>
 
@@ -54,12 +73,8 @@ export default function App() {
       )}
 
       {screen === 'stats' && (
-        // Écran provisoire : les statistiques arrivent à l'étape 5.
         <div className="overlay">
-          <div className="screen">
-            <Header onBack={() => setScreen('game')} />
-            <p className="center-message">Statistiques : bientôt disponible.</p>
-          </div>
+          <StatsScreen stats={stats} onReset={() => saveStats(emptyStats())} onBack={() => setScreen('game')} />
         </div>
       )}
     </>

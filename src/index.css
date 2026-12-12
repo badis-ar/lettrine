@@ -616,6 +616,107 @@ button {
   color: inherit;
 }
 
+/* ---------- Statistiques ---------- */
+
+.filter {
+  grid-template-columns: 1.6fr repeat(7, 1fr);
+  gap: 4px;
+}
+
+.filter-caption {
+  margin: 6px 0 16px;
+}
+
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 2px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.stat-value {
+  font-family: var(--font-title);
+  font-size: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-family: var(--font-title);
+  font-size: 18px;
+}
+
+.distribution {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.dist-row {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  align-items: center;
+  gap: 6px;
+}
+
+.dist-label {
+  color: var(--ink-soft);
+  font-weight: 650;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dist-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  /* Place pour le nombre au bout de la barre la plus longue. */
+  padding-right: 28px;
+}
+
+.dist-bar {
+  height: 22px;
+  min-width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--absent);
+}
+.dist-bar.highlight {
+  background: var(--correct);
+}
+
+.dist-count {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.button.danger {
+  display: block;
+  margin: 28px auto 0;
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
