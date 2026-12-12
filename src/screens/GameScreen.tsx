@@ -15,13 +15,15 @@ const TOAST_MS = 1600
 
 interface GameScreenProps {
   settings: Settings
+  /** Faux quand un autre écran est affiché : le clavier physique est ignoré. */
+  active: boolean
   onSettings: () => void
   onStats: () => void
   /** Appelé une fois à la fin de chaque partie (pour les statistiques). */
   onFinish?: (game: GameState) => void
 }
 
-export function GameScreen({ settings, onSettings, onStats, onFinish }: GameScreenProps) {
+export function GameScreen({ settings, active, onSettings, onStats, onFinish }: GameScreenProps) {
   const { phase, restart, setGame } = useGame(settings)
   const game = phase.kind === 'ready' ? phase.game : null
   const accepted = phase.kind === 'ready' ? phase.words.accepted : null
@@ -103,6 +105,7 @@ export function GameScreen({ settings, onSettings, onStats, onFinish }: GameScre
     handleKeyRef.current = handleKey
   }, [handleKey])
   useEffect(() => {
+    if (!active) return
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return
       let key: string | null = null
@@ -120,7 +123,7 @@ export function GameScreen({ settings, onSettings, onStats, onFinish }: GameScre
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
+  }, [active])
 
   const subtitle = `${length} lettres · ${settings.tries} essai${settings.tries > 1 ? 's' : ''}`
 

@@ -8,6 +8,13 @@
     <meta name="theme-color" content="#111826" media="(prefers-color-scheme: dark)" />
     <meta name="description" content="Lettrine, jeu de mots en français" />
     <title>Lettrine</title>
+    <script>
+      // Applique le thème choisi avant l'affichage, pour éviter un flash de couleur.
+      try {
+        var t = JSON.parse(localStorage.getItem('lettrine:theme'))
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
