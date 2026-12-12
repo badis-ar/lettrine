@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "words": "node scripts/build-words.ts"
+    "words": "node scripts/build-words.ts",
+    "icons": "node scripts/build-icons.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -23,8 +24,12 @@
     "@vitejs/plugin-react": "^6.3.0",
     "fflate": "0.8.4",
     "oxlint": "^1.94.0",
+    "sharp": "0.35.6",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
-    "vitest": "5.1.2"
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2",
+    "workbox-build": "7.4.1",
+    "workbox-window": "7.4.1"
   }
 }

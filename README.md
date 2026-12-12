@@ -5,7 +5,13 @@ des indices de couleur pour chaque lettre. Parties illimitées, longueur du mot
 (4 à 10 lettres) et nombre d'essais (1 à 10) au choix.
 
 Le jeu est un site 100 % statique, conçu d'abord pour iPhone, et installable
-sur l'écran d'accueil (PWA).
+sur l'écran d'accueil (PWA). Il fonctionne hors ligne après la première visite.
+
+**Jouer : <https://badis-ar.github.io/lettrine/>**
+
+Sur iPhone : ouvrir l'adresse dans Safari, puis Partager › « Sur l'écran
+d'accueil ». Le site est republié automatiquement (GitHub Actions) à chaque
+push sur `main`, si les tests passent.
 
 ## Commandes
 
@@ -15,7 +21,9 @@ sur l'écran d'accueil (PWA).
 | `npm run dev` | Lance le jeu en local |
 | `npm test` | Lance les tests |
 | `npm run build` | Construit le site dans `dist/` |
+| `npm run preview` | Sert la version construite (avec le mode hors ligne) |
 | `npm run words` | Regénère les listes de mots depuis Lexique |
+| `npm run icons` | Regénère les icônes PNG depuis `public/favicon.svg` |
 
 ## Listes de mots
 
