@@ -1,32 +1,45 @@
-# React + TypeScript + Vite
+# Lettrine
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Jeu de mots en français : retrouver un mot caché en quelques essais, avec
+des indices de couleur pour chaque lettre. Parties illimitées, longueur du mot
+(4 à 10 lettres) et nombre d'essais (1 à 10) au choix.
 
-Currently, two official plugins are available:
+Le jeu est un site 100 % statique, conçu d'abord pour iPhone, et installable
+sur l'écran d'accueil (PWA).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Commandes
 
-## React Compiler
+| Commande | Effet |
+|---|---|
+| `npm install` | Installe les dépendances (une fois) |
+| `npm run dev` | Lance le jeu en local |
+| `npm test` | Lance les tests |
+| `npm run build` | Construit le site dans `dist/` |
+| `npm run words` | Regénère les listes de mots depuis Lexique |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Listes de mots
 
-## Expanding the Oxlint configuration
+Les listes de `src/words/` sont générées par `scripts/build-words.ts` à partir
+de **Lexique 4.15** (<http://www.lexique.org>), base de données lexicales du
+français contemporain de Boris New, Christophe Pallier et collaborateurs,
+distribuée sous licence
+[Creative Commons BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+> New, B., Pallier, C., Schalchli, G., Bourgin, J. & Gimenes, M. (2026).
+> Lexique 4: a major upgrade of the « Lexique » French Lexical Database.
+> *Behavior Research Methods*.
+>
+> New, B., Pallier, C., Brysbaert, M. & Ferrand, L. (2004). Lexique 2: A New
+> French Lexical Database. *Behavior Research Methods, Instruments, &
+> Computers*, 36(3), 516-524.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+Modifications apportées : accents retirés (É → E, Ç → C, Œ → OE), mots avec
+tiret, apostrophe, espace ou chiffre écartés, tri par longueur.
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- **Essais acceptés** : toutes les formes de Lexique (pluriels, conjugaisons…).
+- **Solutions** : formes de base (nom, adjectif, verbe à l'infinitif, adverbe)
+  connues d'au moins 90 % des personnes interrogées et de fréquence d'au moins
+  1 par million de mots, sauf les mots de `scripts/exclusions.txt`.
+
+Les listes dérivées (`src/words/*.json`) sont, comme Lexique, sous licence
+CC BY-SA 4.0.

@@ -1,0 +1,29 @@
+# Mots à ne jamais tirer comme solution (un par ligne, accents permis).
+# Ils restent acceptés comme essais. Après modification : npm run words
+
+# Insultes et mots injurieux
+bâtard
+connard
+connasse
+enculé
+enculer
+gouine
+nègre
+pédé
+pétasse
+pouffiasse
+pute
+putain
+salaud
+salope
+tapette
+
+# Mots vulgaires
+branler
+chier
+couille
+foutre
+merde
+
+# Anglicismes ou familiers peu utiles comme solution
+okay
